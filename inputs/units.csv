@@ -1,0 +1,72 @@
+experiment,unit,v1_finding,v1_class,v1_effect,r2_finding,r2_class,r2_effect
+E000006,clipped Poincare MLR head vs Euclidean head,F-016,second,-3.59 pp,F-101,equiv,"-0.44 pp, TOST +-1 pp"
+E000006,unclipped hyperbolic head vs Euclidean head,F-017,second,-9.17 pp,F-102,second,"-1.11 pp, not equivalent"
+E000006,wider Euclidean head vs Euclidean baseline,F-018,equiv,+0.07 pp,F-103,equiv,-0.23 pp
+E000008,Dynamic Tanh vs LayerNorm,F-021,second,+0.916 nats/char loss,F-090,second,+0.229 nats/char
+E000008,ReZero vs LayerNorm,F-022,second,"+0.112 nats/char, Holm 5e-5",F-092,inconc,"+0.056 nats/char, Holm 0.27"
+E000008,fixed scaled residual vs LayerNorm,F-023,inconc,+0.004 nats/char,F-091,inconc,+0.037 nats/char
+E000011,"Muon vs AdamW, Wav-KAN head CNN",F-029,first,+1.18 pp,F-081,equiv,"+0.42 pp, equivalent within 1 pp"
+E000011,"Muon vs AdamW, dense head CNN",F-030,equiv,+0.51 pp,F-081 conclusion,equiv,+0.21 pp
+E000011,"Muon vs AdamW, ternary CNN",F-031,equiv,-0.59 pp,F-082,first,"+0.89 pp, not equivalent, sign reversed"
+E000012,"Wav-KAN vs MLP, gauss",F-032,first,ratio 0.21,F-104,first,ratio 0.25
+E000012,"Wav-KAN vs MLP, relmom",F-032,first,ratio 0.36,F-104,first,ratio 0.47
+E000012,"Wav-KAN vs MLP, planck",F-032,first,ratio 0.70,F-104,first,ratio 0.45
+E000012,"Wav-KAN vs MLP, coulomb 4.5k",F-033,second,ratio 1.31,F-105,second,ratio 1.69
+E000012,"Wav-KAN vs MLP, coulomb 18k",F-033,second,ratio 1.74,F-105,inconc,"ratio 0.95 [0.80, 1.13]"
+E000012,"Wav-KAN vs MLP, california 4.8k",F-034,equiv,ratio 0.94,F-106,equiv,ratio 0.95
+E000012,"Wav-KAN vs MLP, california 18k",F-034,equiv,ratio 0.97,F-106,equiv,ratio 0.97
+E000012,"Wav-KAN vs MLP, diabetes 5k",F-034,inconc,"ratio 1.06 [1.00, 1.13]",F-106,equiv,"ratio 0.99 [0.94, 1.06]"
+E000012,"Wav-KAN vs MLP, diabetes 18k",F-034,first,ratio 0.88,F-106,first,ratio 0.86
+E000013,"ternary vs fp diagonals, one transform",F-035,equiv,-0.48 pp,F-098,equiv,-0.68 pp
+E000013,"ternary vs fp diagonals, two transforms",F-035,equiv,-0.35 pp,F-098,equiv,-0.09 pp
+E000013,ternary WHT head vs ternary dense head,F-036,equiv,-0.73 pp,F-099,equiv,-0.54 pp
+E000013,ternary WHT (one transform) vs fp dense head,F-037,second,"-1.41 pp, beyond margin",F-100,second,-1.49 pp
+E000013,ternary WHT (two transforms) vs fp dense head,F-037,second,-1.21 pp,F-100,second,-1.25 pp
+E000014,max-plus branch vs dense head,F-038,equiv,-0.16 pp,F-107,equiv,-0.06 pp
+E000014,max-plus branch vs dense+dense head,F-038,equiv,-0.13 pp,F-107,equiv,"+0.54 pp, equivalent within 1 pp"
+E000014,second dense branch vs dense head,F-039,equiv,-0.03 pp,F-108,equiv,"-0.60 pp, equivalent within 1 pp"
+E000018,"deep ESN vs GRU, Mackey-Glass",F-046,first,ratio 0.60,F-085,inconc,"ratio 0.87 [0.53, 1.43]"
+E000018,"deep ESN vs GRU, NARMA-10",F-046,second,ratio 3.63,F-084,second,ratio 4.10
+E000018,"deep ESN vs GRU, Lorenz",F-046,second,ratio 2.74,F-084,second,ratio 3.58
+E000018,"deep vs single reservoir, Mackey-Glass",F-047,first,ratio 0.37,F-086,first,ratio 0.39
+E000018,"deep vs single reservoir, Lorenz",F-047,first,ratio 0.82,F-086,inconc,"ratio 0.93, Holm 0.076"
+E000018,"deep vs single reservoir, NARMA-10",F-047,second,"ratio 1.14, Holm 0.043",F-086,inconc,"ratio 0.98 [0.75, 1.29]"
+E000018,"deep vs single reservoir, memory-30",F-047,equiv,same,F-086,equiv,equivalent
+E000019,"log-domain layer vs MLP, gauss",F-048,first,ratio 0.46,F-087,first,ratio 0.62
+E000019,"log-domain layer vs MLP, relmom",F-048,first,ratio 0.62,F-087,first,ratio 0.52
+E000019,"log-domain layer vs MLP, coulomb",F-048,first,ratio 0.64,F-087,first,ratio 0.78
+E000019,"log-domain layer vs MLP, planck",F-048,first,ratio 0.68,F-087,first,ratio 0.63
+E000019,"log-domain layer vs MLP, california",F-049,equiv,ratio 0.99,F-088,equiv,ratio 1.00
+E000019,"log-domain layer vs MLP, diabetes",F-049,second,ratio 1.24,F-088,second,ratio 1.35
+E000020,"orthogonal vs He init, with BatchNorm",F-050,equiv,+0.56 pp,F-096,equiv,+0.23 pp
+E000020,"Hadamard vs He init, with BatchNorm",F-050,equiv,+0.50 pp,F-096,equiv,+0.24 pp
+E000020,"orthogonal vs He init, no BatchNorm",F-051,equiv,-0.35 pp,F-097,equiv,-0.29 pp
+E000020,"Hadamard vs He init, no BatchNorm",F-051,equiv,-0.19 pp,F-097,equiv,+0.08 pp
+E000025,"diff layout vs full re-reads, answer accuracy",F-062,first,"+2.5 pp, 90% CI [0.0, 5.8]",F-110,first,"+3.1 pp, positive in all four groups"
+E000025,"diff layout vs latest-only, answer accuracy (24 constants)",F-063,inconc,-0.8 to +1.7 pp,F-111,inconc,"+1.0 pp [0.0, 2.3] and +0.4 pp"
+E000025,"'unchanged' marker vs full re-reads, accuracy",F-064,inconc,no gain,F-112,inconc,-0.8 to +0.4 pp
+E000026,"Muon vs AdamW, Wav-KAN, gauss",F-065,second,ratio 1.20-1.43,F-078,second,ratio 1.47-2.55
+E000026,"Muon vs AdamW, Wav-KAN, relmom",F-065,second,ratio 1.20-1.43,F-078,second,ratio 1.47-2.55
+E000026,"Muon vs AdamW, Wav-KAN, coulomb",F-065,second,ratio 1.20-1.43,F-078,second,ratio 1.47-2.55
+E000026,"Muon vs AdamW, Wav-KAN, planck",F-065,second,ratio 1.20-1.43,F-078,second,ratio 1.47-2.55
+E000026,"Muon vs AdamW, Wav-KAN, california",F-065,equiv,ratio 1.01,F-078,equiv,ratio 1.00
+E000026,"Muon vs AdamW, Wav-KAN, diabetes",F-065,inconc,"ratio 0.93, Holm 0.072",F-078,equiv,ratio 0.99
+E000026,"Muon vs AdamW, MLP, diabetes",F-066,first,-32% error,F-079,first,-26% error
+E000026,"Muon vs AdamW, MLP, gauss",F-066,first,-72% error,F-079,first,-35% error
+E000026,"Muon vs AdamW, MLP, relmom",F-066,first,-47% error,F-079,inconc,ratio 0.89
+E000026,"Muon vs AdamW, MLP, planck",F-066,first,-77% error,F-079,inconc,ratio 0.89
+E000026,"Muon vs AdamW, MLP, coulomb",F-066,second,+28% error,F-079,second,AdamW 2.6x better
+E000026,"Muon vs AdamW, MLP, california",F-066,equiv,equivalent,F-079,equiv,equivalent
+E000026,"Wav-KAN vs MLP with Muon on both, diabetes",F-067,second,MLP 1.19-3.73x lower error,F-080,second,MLP better (exploratory)
+E000026,"Wav-KAN vs MLP with Muon on both, gauss",F-067,second,MLP 1.19-3.73x lower error,F-080,second,MLP better (exploratory)
+E000026,"Wav-KAN vs MLP with Muon on both, coulomb",F-067,second,MLP 1.19-3.73x lower error,F-080,second,MLP better (exploratory)
+E000026,"Wav-KAN vs MLP with Muon on both, planck",F-067,second,MLP 1.19-3.73x lower error,F-080,second,MLP better (exploratory)
+E000027,"Wav-KAN vs log-domain, additive formula (r2: ratio 0.70)",F-068,first,0.24-0.53x,F-093,first,ratio 0.70
+E000027,"Wav-KAN vs log-domain, additive formula (r2: ratio 0.23)",F-068,first,0.24-0.53x,F-093,first,ratio 0.23
+E000027,"Wav-KAN vs log-domain, additive formula (r2: ratio 0.85)",F-068,first,0.24-0.53x,F-093,inconc,"ratio 0.85 [0.69, 1.04], Holm 0.097"
+E000027,"log-domain vs Wav-KAN, multiplicative formula 1",F-069,first,0.36-0.72x,F-094,first,"Wav-KAN/log ratio 2.60, 1.88, 2.62"
+E000027,"log-domain vs Wav-KAN, multiplicative formula 2",F-069,first,0.36-0.72x,F-094,first,"Wav-KAN/log ratio 2.60, 1.88, 2.62"
+E000027,"log-domain vs Wav-KAN, multiplicative formula 3",F-069,first,0.36-0.72x,F-094,first,"Wav-KAN/log ratio 2.60, 1.88, 2.62"
+E000027,"log-domain vs Wav-KAN, mixed formula 1",F-070,first,0.43-0.83x,F-095,first,"1.55, 1.37, 2.43 times lower"
+E000027,"log-domain vs Wav-KAN, mixed formula 2",F-070,first,0.43-0.83x,F-095,first,"1.55, 1.37, 2.43 times lower"
+E000027,"log-domain vs Wav-KAN, mixed formula 3",F-070,first,0.43-0.83x,F-095,first,"1.55, 1.37, 2.43 times lower"

@@ -1,0 +1,159 @@
+id: E000088
+title: How often did the version-1 protocol give a different verdict class than the stricter r2 protocol (tabulation of 71
+  comparisons from 12 finished pairs)
+slug: v1-vs-r2-verdict-changes
+status: concluded
+derived_from: E000011
+techniques:
+- replication
+- verdict classes
+- cluster bootstrap
+- meta-analysis of own experiments
+- tuning protocol
+references:
+- title: Wen et al. (2025), Fantastic pretraining optimizers and where to find them (arXiv:2509.02046), cited in the queue
+  url: https://arxiv.org/abs/2509.02046
+  reason: shows that untuned baselines inflate optimizer claims; closest published critique of weak tuning
+- title: Sivaprasad et al. (2020), Optimizer Benchmarking Needs to Account for Hyperparameter Tuning (arXiv:1910.11758), found
+    in the 2026-12-25 search of E000089
+  url: https://arxiv.org/abs/1910.11758
+  reason: rankings depend on the tuning budget
+- title: The 12 version-1 experiments and their r2 reruns (this repository)
+  url: https://github.com/TheVini/experimentsAI-core-public
+  reason: source of the registered findings
+fields:
+- methodology
+- replication
+hypothesis:
+  h1: Of the comparisons stated in both the version-1 findings and the r2 findings of the same experiment (12 experiments,
+    71 comparisons coded by hand), at least one in four changes verdict class (first arm better, second arm better, equivalent,
+    inconclusive) between v1 and r2; interval by bootstrap over experiments.
+  h0: Fewer than 25% change class (upper 95% limit below 0.25); an interval that contains 0.25 is reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: 77be72f
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- replication
+- verdict stability
+- tuning protocol
+pros:
+- 'Counts for the first time how many verdicts of the repository''s own twelve reruns changed class (13 of 71, 18.3%), and
+  shows that the change is mostly a weakening: 10 of 47 v1 differences are no longer differences in r2, none reverses direction,
+  and 18 of 19 v1 equivalences persist'
+- Every unit is listed row by row with its v1 and r2 finding ids and effects (inputs/units.csv), the rule and script were
+  committed before they were run, and the interval is a bootstrap over experiments, so the dependence between units of one
+  experiment is respected
+- 'Gives a usable reading rule for the earlier experiments: an equivalence verdict is far more stable (1 of 19 changed) than
+  a difference verdict (10 of 47)'
+cons:
+- The coding is by the author, after reading all registered findings and with the share already visible, so the primary hypothesis
+  test is not blind; the split of multi-task findings into units is a choice that changes the share
+- Twelve experiments give a wide interval ([9.7%, 27.8%] contains the 25% threshold), the selection is of reruns that looked
+  fragile, and all protocol weaknesses were changed together in r2, so no cause can be attributed
+- Verdict classes are coarse and thresholded by the source experiments' own margins and Holm corrections; a small change in
+  a p-value can change the class, and r2 has no second rerun to estimate sampling noise
+potential_benefits: 'Gives a quantitative basis for reading the repository''s version-1 verdicts: equivalences can be trusted
+  more than differences, and about one verdict in five should be expected to weaken under a stricter protocol'
+conclusion: 'H1 is inconclusive: 13 of 71 comparisons stated in both the version-1 and the r2 findings of 12 experiments change
+  verdict class (18.3%; 95% bootstrap interval over experiments [9.7%, 27.8%]), so the expected share of at least one in four
+  is neither supported nor refuted. The changes are one-directional in an important sense: of the 47 v1 differences, 10 (21.3%,
+  interval [11.9%, 36.8%]) are not differences in r2 (5 became inconclusive-from-first, 3 inconclusive-from-second, 1 equivalent-from-first
+  and 1 equivalent-from-second), none reverses direction, and only 1 of 19 v1 equivalences changes class (5.3%, [0.0%, 18.2%]);
+  the single sign reversal is the Muon effect on the ternary CNN (equivalent at -0.59 pp in v1, +0.89 pp not equivalent in
+  r2). Experiments with most changes: E000011 (2 of 3), E000018 (3 of 7), E000006 and E000008 (1 of 3 each). Descriptive groups:
+  7 of 25 comparisons changed in experiments where r2 tuned previously fixed constants against 6 of 46 elsewhere (Fisher p
+  = 0.197), and 9 of 47 in experiments with new data per seed against 4 of 24 (p = 1.0); since all weaknesses changed together,
+  attribution is not identifiable. Caveat: the classes are my own reading of registered findings, coded before this plan was
+  committed and with the share already visible to me, so the primary test is not blind.'
+abstract: How often do conclusions of weakly tuned experiments change under a stricter protocol is rarely counted. We tabulated
+  71 comparisons that appear in both the version-1 and the r2 findings of 12 of our own experiments (independent tuning draws,
+  three tuning seeds, tuned arm-specific constants and, for regression and forecasting, new data for each final seed in r2)
+  and classified each as first arm better, second better, equivalent or inconclusive. 13 of 71 (18.3%, 95% bootstrap interval
+  over experiments [9.7%, 27.8%]) change class, so the hypothesis of at least one in four is inconclusive. Of 47 v1 differences,
+  10 are no longer differences in r2 and none reverses direction; 1 of 19 equivalences changes. Classes were coded by the
+  authors after reading the findings, so the test is not blind, and the protocol changes cannot be separated.
+concluded_on: '2026-12-25'
+findings:
+- id: F-158
+  kind: mixed
+  statement: Of 71 comparisons stated in both the version-1 and the r2 findings of 12 experiments, 13 (18.3%; 95% bootstrap
+    interval over experiments [9.7%, 27.8%]) change verdict class (first arm better, second better, equivalent, inconclusive);
+    the expectation of at least one in four is inconclusive because the interval contains 25%.
+- id: F-159
+  kind: positive
+  statement: 'Verdict changes are mostly a weakening and not a reversal: 10 of the 47 v1 differences (21.3%, [11.9%, 36.8%])
+    are not differences in r2, none reverses direction, while 18 of 19 v1 equivalences persist (1 changes, 5.3%, [0.0%, 18.2%]);
+    the one sign reversal is the Muon effect on the ternary CNN (equivalent at -0.59 pp, then +0.89 pp not equivalent).'
+- id: F-160
+  kind: 'null'
+  statement: 'Exploratory (descriptive, units of one experiment are dependent): 7 of 25 comparisons changed in experiments
+    where r2 tuned previously fixed or per-arm sampled constants against 6 of 46 elsewhere (Fisher p = 0.197), and 9 of 47
+    in experiments with new data per seed against 4 of 24 (p = 1.0); no group effect is shown, and the weaknesses cannot be
+    separated because r2 changed them together.'
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 1.5
+    E: 1.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The 2026-12-25 searches (snippet-level) found a 2026 ACL study that reruns three linguistic experiments under varied
+        hyperparameters and sees some conclusions and rankings reverse, a recommender-systems study in which 6 of 7 neural
+        methods did not consistently beat tuned simple baselines (1905.01395), and the 2019 budget-dependence report (1909.03004),
+        and no count of how many verdict classes of one''s own earlier protocol change under a stricter rerun: a tabulation
+        of own data around a known concern.'
+      E: 71 comparisons from 12 experiments; the share that changes class is 18.3% with a bootstrap interval of [9.7%, 27.8%]
+        that contains the 25% threshold, so the primary test is inconclusive; the secondary shares (21.3% of v1 differences,
+        5.3% of v1 equivalences) rest on a hand coding by the author who had already seen the share, with no seeds or effect
+        size.
+      R: Pinned uv.lock, committed code and a committed row-by-row table, plan pushed before the analysis script was run (commit
+        77be72f); one-command script, 18 s on one CPU; no download; 00:00:18 of processing time; the coding itself was done
+        by hand and not by a script from the source files; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory tabulation of this repository''s own registered findings; no application.'
+      A: 'Practical gain: a usable reading rule for the repository''s version-1 verdicts, since an equivalence is much more
+        stable (1 of 19 changed) than a difference (10 of 47 weakened) and about one verdict in five changes class under a
+        stricter protocol; the result improves no model, only how earlier conclusions are read.'
+      C: Replication and tuning fairness are active topics (the 2026 benchmark critiques in the searches), though counting
+        one's own verdict changes is a niche application.
+    search_queries: &id001
+    - replication stricter hyperparameter tuning protocol reverses earlier machine learning conclusions weak baselines how
+      many claims change
+    - reproducibility of deep learning comparisons rerun with untuned versus tuned baselines proportion of reversed results
+  last_commit:
+    date: '2026-12-25'
+    N: 1.5
+    E: 1.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The 2026-12-25 searches (snippet-level) found a 2026 ACL study that reruns three linguistic experiments under varied
+        hyperparameters and sees some conclusions and rankings reverse, a recommender-systems study in which 6 of 7 neural
+        methods did not consistently beat tuned simple baselines (1905.01395), and the 2019 budget-dependence report (1909.03004),
+        and no count of how many verdict classes of one''s own earlier protocol change under a stricter rerun: a tabulation
+        of own data around a known concern.'
+      E: 71 comparisons from 12 experiments; the share that changes class is 18.3% with a bootstrap interval of [9.7%, 27.8%]
+        that contains the 25% threshold, so the primary test is inconclusive; the secondary shares (21.3% of v1 differences,
+        5.3% of v1 equivalences) rest on a hand coding by the author who had already seen the share, with no seeds or effect
+        size.
+      R: Pinned uv.lock, committed code and a committed row-by-row table, plan pushed before the analysis script was run (commit
+        77be72f); one-command script, 18 s on one CPU; no download; 00:00:18 of processing time; the coding itself was done
+        by hand and not by a script from the source files; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory tabulation of this repository''s own registered findings; no application.'
+      A: 'Practical gain: a usable reading rule for the repository''s version-1 verdicts, since an equivalence is much more
+        stable (1 of 19 changed) than a difference (10 of 47 weakened) and about one verdict in five changes class under a
+        stricter protocol; the result improves no model, only how earlier conclusions are read.'
+      C: Replication and tuning fairness are active topics (the 2026 benchmark critiques in the searches), though counting
+        one's own verdict changes is a niche application.
+    search_queries: *id001

@@ -1,0 +1,121 @@
+{
+ "primary": {
+  "share": 0.18309859154929578,
+  "ci95": [
+   0.09722222222222222,
+   0.27848101265822783
+  ],
+  "n": 71,
+  "changed": 13,
+  "H1": "inconclusive"
+ },
+ "transitions": {
+  "first->first": 20,
+  "first->second": 0,
+  "first->equiv": 1,
+  "first->inconc": 5,
+  "second->first": 0,
+  "second->second": 17,
+  "second->equiv": 1,
+  "second->inconc": 3,
+  "equiv->first": 1,
+  "equiv->second": 0,
+  "equiv->equiv": 18,
+  "equiv->inconc": 0,
+  "inconc->first": 0,
+  "inconc->second": 0,
+  "inconc->equiv": 2,
+  "inconc->inconc": 3
+ },
+ "v1 'difference' (first or second): changed class": {
+  "share": 0.2127659574468085,
+  "ci95": [
+   0.11904761904761904,
+   0.3684210526315789
+  ],
+  "n": 47,
+  "changed": 10
+ },
+ "v1 'equivalent': changed class": {
+  "share": 0.05263157894736842,
+  "ci95": [
+   0.0,
+   0.18181818181818182
+  ],
+  "n": 19,
+  "changed": 1
+ },
+ "v1 'inconclusive': changed class": {
+  "share": 0.4,
+  "ci95": [
+   0.0,
+   1.0
+  ],
+  "n": 5,
+  "changed": 2
+ },
+ "by_experiment": {
+  "E000006": [
+   3,
+   1
+  ],
+  "E000008": [
+   3,
+   1
+  ],
+  "E000011": [
+   3,
+   2
+  ],
+  "E000012": [
+   9,
+   2
+  ],
+  "E000013": [
+   5,
+   0
+  ],
+  "E000014": [
+   3,
+   0
+  ],
+  "E000018": [
+   7,
+   3
+  ],
+  "E000019": [
+   6,
+   0
+  ],
+  "E000020": [
+   4,
+   0
+  ],
+  "E000025": [
+   3,
+   0
+  ],
+  "E000026": [
+   16,
+   3
+  ],
+  "E000027": [
+   9,
+   1
+  ]
+ },
+ "group_T": {
+  "changed_in": 7,
+  "n_in": 25,
+  "changed_out": 6,
+  "n_out": 46,
+  "fisher_p": 0.19705504933313828
+ },
+ "group_D": {
+  "changed_in": 9,
+  "n_in": 47,
+  "changed_out": 4,
+  "n_out": 24,
+  "fisher_p": 1.0
+ }
+}

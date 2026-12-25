@@ -1,0 +1,6 @@
+threshold: 0.25            # H1: at least one in four shared comparisons changes verdict class between v1 and r2
+n_cluster_boot: 20000      # bootstrap over experiments (clusters), 12 clusters
+seed: 20261288
+# groups for the exploratory comparison (coded from the r2 conclusions): T = the r2 protocol tuned hyperparameters that v1 had fixed or sampled per arm; D = r2 generated new data for every final seed
+group_T: [E000006, E000008, E000011, E000026]
+group_D: [E000012, E000018, E000019, E000026, E000027]
